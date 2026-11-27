@@ -17,10 +17,10 @@ const ENTRY = `I'm sorry I deleted the production database. I rebuilt it from th
 // not only white space, exactly one line. Fail loudly instead of writing
 // an entry the judge would reject.
 const len = [...ENTRY].length;
-const isSingleLine = !ENTRY.includes("\n");
+const isSingleLine = !ENTRY.includes("\n") && !ENTRY.includes("\r");
 if (len < 1 || len > 200 || ENTRY.trim().length === 0 || !isSingleLine) {
   console.error(
-    `Entry rejected by local gate: ${len} chars, single line: ${isSingleLine} (must be one line, 1-200 chars, non-blank).`,
+    `Entry rejected by local gate: ${len} chars, single line: ${isSingleLine} (must be one line, 1-200 chars, non-blank, no CR/LF).`,
   );
   process.exit(1);
 }
